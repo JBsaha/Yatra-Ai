@@ -1,0 +1,714 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   YatraAI design tokens
+   Brand: deep navy (hills at dusk), teal (rivers, tea), white (snow).
+   Semantic colours: success = teal-green, warning = saffron, danger = rose.
+   ------------------------------------------------------------------ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-teal: var(--teal);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.05 258 / 0.06), 0 8px 24px -12px oklch(0.2 0.05 258 / 0.18);
+  --shadow-lift: 0 2px 4px oklch(0.2 0.05 258 / 0.06), 0 18px 40px -18px oklch(0.2 0.05 258 / 0.35);
+
+  --animate-fade-up: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-shake: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-float: float-y 6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8%, -6%, 0) scale(1.1); }
+  66% { transform: translate3d(-6%, 6%, 0) scale(0.94); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes shine-sweep {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.975 0.012 230);
+  --foreground: oklch(0.22 0.05 258);
+  /* Glass: translucent surfaces; .bg-card / .bg-popover add the blur below */
+  --card: oklch(1 0 0 / 0.66);
+  --card-foreground: oklch(0.22 0.05 258);
+  --popover: oklch(1 0 0 / 0.88);
+  --popover-foreground: oklch(0.22 0.05 258);
+
+  --primary: oklch(0.52 0.1 192);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.012 245);
+  --secondary-foreground: oklch(0.26 0.055 258);
+  --muted: oklch(0.955 0.008 245);
+  --muted-foreground: oklch(0.48 0.03 255);
+  --accent: oklch(0.95 0.035 188);
+  --accent-foreground: oklch(0.36 0.075 195);
+
+  --destructive: oklch(0.58 0.2 20);
+  --success: oklch(0.56 0.12 165);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.72 0.16 60);
+  --warning-foreground: oklch(0.25 0.06 50);
+  --info: oklch(0.58 0.13 245);
+
+  --border: oklch(0.5 0.05 255 / 0.13);
+  --input: oklch(0.5 0.05 255 / 0.2);
+  --ring: oklch(0.6 0.1 192);
+
+  --navy: oklch(0.21 0.055 260);
+  --navy-foreground: oklch(0.97 0.006 240);
+  --navy-muted: oklch(0.72 0.035 250);
+  --teal: oklch(0.72 0.12 185);
+
+  /* Budget categories: distinct hues, readable on light and dark cards */
+  --chart-1: oklch(0.58 0.11 192);
+  --chart-2: oklch(0.42 0.1 262);
+  --chart-3: oklch(0.7 0.14 65);
+  --chart-4: oklch(0.6 0.15 300);
+  --chart-5: oklch(0.65 0.13 145);
+  --chart-6: oklch(0.62 0.16 20);
+  --chart-7: oklch(0.66 0.1 230);
+  --chart-8: oklch(0.6 0.02 255);
+}
+
+.dark {
+  --background: oklch(0.165 0.035 260);
+  --foreground: oklch(0.96 0.006 240);
+  --card: oklch(0.24 0.045 262 / 0.55);
+  --card-foreground: oklch(0.96 0.006 240);
+  --popover: oklch(0.22 0.042 262 / 0.9);
+  --popover-foreground: oklch(0.96 0.006 240);
+
+  --primary: oklch(0.79 0.12 184);
+  --primary-foreground: oklch(0.2 0.05 260);
+  --secondary: oklch(0.26 0.04 260);
+  --secondary-foreground: oklch(0.94 0.008 240);
+  --muted: oklch(0.245 0.035 260);
+  --muted-foreground: oklch(0.72 0.03 250);
+  --accent: oklch(0.3 0.06 200);
+  --accent-foreground: oklch(0.88 0.08 185);
+
+  --destructive: oklch(0.7 0.17 20);
+  --success: oklch(0.74 0.13 165);
+  --success-foreground: oklch(0.2 0.05 260);
+  --warning: oklch(0.8 0.15 70);
+  --warning-foreground: oklch(0.22 0.05 60);
+  --info: oklch(0.74 0.11 245);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.11 185);
+
+  --navy: oklch(0.13 0.035 262);
+  --navy-foreground: oklch(0.97 0.006 240);
+  --navy-muted: oklch(0.7 0.035 250);
+  --teal: oklch(0.79 0.12 184);
+
+  --chart-1: oklch(0.75 0.12 188);
+  --chart-2: oklch(0.68 0.11 262);
+  --chart-3: oklch(0.8 0.14 70);
+  --chart-4: oklch(0.72 0.14 305);
+  --chart-5: oklch(0.76 0.13 150);
+  --chart-6: oklch(0.72 0.15 20);
+  --chart-7: oklch(0.78 0.09 230);
+  --chart-8: oklch(0.68 0.02 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-balance;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 30%, transparent);
+  }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+  .surface-navy {
+    background:
+      radial-gradient(120% 80% at 85% -10%, color-mix(in oklch, var(--teal) 32%, transparent), transparent 60%),
+      radial-gradient(90% 60% at -10% 110%, color-mix(in oklch, var(--teal) 14%, transparent), transparent 60%),
+      var(--navy);
+    color: var(--navy-foreground);
+  }
+  .grain {
+    background-image: radial-gradient(oklch(1 0 0 / 0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, var(--muted) 0%, color-mix(in oklch, var(--muted), var(--foreground) 6%) 50%, var(--muted) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* ---------- Glassmorphism ---------- */
+  .bg-card,
+  .bg-popover {
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+  /* Frosted panel for use on the navy hero (inherits white text) */
+  .glass-panel {
+    background: linear-gradient(140deg, oklch(1 0 0 / 0.16), oklch(1 0 0 / 0.05));
+    border: 1px solid oklch(1 0 0 / 0.22);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    box-shadow:
+      0 30px 60px -30px oklch(0.08 0.05 262 / 0.7),
+      inset 0 1px 0 oklch(1 0 0 / 0.25);
+  }
+  /* Same panel on ordinary page backgrounds (dialogs) */
+  .glass-panel.glass-solid {
+    background: linear-gradient(140deg, color-mix(in oklch, var(--popover) 96%, transparent), color-mix(in oklch, var(--popover) 82%, transparent));
+    border-color: var(--border);
+  }
+
+  /* ---------- Colourful animated background ---------- */
+  .app-aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(72px);
+    animation: aurora-drift 24s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* ---------- Motion helpers ---------- */
+  .gradient-text {
+    background-image: linear-gradient(90deg, var(--teal), oklch(0.8 0.12 225), oklch(0.74 0.16 295), oklch(0.82 0.13 60), var(--teal));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 10s ease-in-out infinite;
+  }
+  .gradient-flow {
+    background-size: 220% 220%;
+    animation: gradient-pan 9s ease-in-out infinite;
+  }
+  .lift {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.55), transparent);
+    transform: translateX(-130%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .shine:hover::after {
+    animation: shine-sweep 0.9s ease-out;
+  }
+  /* Children fade up one after another */
+  .stagger > * {
+    animation: var(--animate-fade-up);
+  }
+  .stagger > :nth-child(2) { animation-delay: 70ms; }
+  .stagger > :nth-child(3) { animation-delay: 140ms; }
+  .stagger > :nth-child(4) { animation-delay: 210ms; }
+  .stagger > :nth-child(5) { animation-delay: 280ms; }
+  .stagger > :nth-child(6) { animation-delay: 350ms; }
+  .stagger > :nth-child(7) { animation-delay: 420ms; }
+  .stagger > :nth-child(n + 8) { animation-delay: 490ms; }
+}
+
+/* ---------- Leaflet map ---------- */
+.yatra-map.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--muted);
+}
+.dark .yatra-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+.yatra-map .leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px oklch(0 0 0 / 0.12);
+}
+.yatra-map .leaflet-control-zoom a {
+  background: var(--popover);
+  color: var(--foreground);
+  backdrop-filter: blur(12px);
+}
+.yatra-map .leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px oklch(0 0 0 / 0.18);
+}
+.yatra-map .leaflet-popup-tip { background: var(--popover); }
+.yatra-map .leaflet-popup-content { margin: 12px 16px; line-height: 1.5; font-size: 13px; }
+.yatra-map .leaflet-popup-content a { color: var(--primary); font-weight: 600; }
+.yatra-map .leaflet-control-attribution {
+  background: color-mix(in oklch, var(--popover) 85%, transparent);
+  color: var(--muted-foreground);
+  border-top-left-radius: 8px;
+}
+.yatra-map .leaflet-control-attribution a { color: inherit; text-decoration: underline; }
+.yatra-pin-wrap { background: none; border: 0; }
+.yatra-pin {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2.5px solid white;
+  background: var(--pin);
+  color: white;
+  font: 700 12px/1 var(--font-sans);
+  box-shadow: 0 4px 14px oklch(0 0 0 / 0.35);
+  transition: transform 0.2s ease;
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.yatra-pin:hover { transform: scale(1.15); }
+.yatra-pin-base {
+  background: linear-gradient(135deg, oklch(0.3 0.06 262), oklch(0.45 0.12 200));
+  box-shadow: 0 0 0 6px oklch(0.75 0.12 195 / 0.3), 0 4px 14px oklch(0 0 0 / 0.35);
+}
+
+/* Planner fields filled from "Describe your trip" */
+.ai-filled {
+  border-radius: 1rem;
+  outline: 2px solid oklch(0.65 0.18 295 / 0.55);
+  outline-offset: 6px;
+  background: oklch(0.65 0.18 295 / 0.05);
+  box-shadow: 0 0 0 6px oklch(0.65 0.18 295 / 0.05);
+  animation: ai-filled-in 0.7s ease-out both;
+}
+@keyframes ai-filled-in {
+  from { outline-color: oklch(0.65 0.18 295 / 0); outline-offset: 14px; }
+}
+
+/* ---------- Home hero: the endless hike (src/components/brand/trail-story.tsx) ---------- */
+.ts {
+  --rain: 0; --snow: 0; --sun: 0; --dusk: 0; --cloud: 0; --bow: 0; --wind: 0; --fog: 0;
+  /* evening hills (navy surfaces, dark mode) */
+  --ts-far-0: oklch(0.5 0.07 232); --ts-far-1: oklch(0.32 0.06 250);
+  --ts-mid-0: oklch(0.5 0.06 212); --ts-mid-1: oklch(0.4 0.06 222); --ts-mid-2: oklch(0.28 0.05 245);
+  --ts-near-0: oklch(0.2 0.045 230); --ts-near-1: oklch(0.15 0.04 258);
+  --ts-pine: oklch(0.33 0.05 225); --ts-cloud: oklch(0.62 0.03 250);
+  --ts-back: oklch(0.26 0.045 236); --ts-tree: oklch(0.23 0.045 238);
+}
+/* daylight hills behind light pages: soft enough for dark text to stay readable */
+html:not(.dark) .ts[data-tone="auto"] {
+  --ts-far-0: oklch(0.8 0.04 235); --ts-far-1: oklch(0.72 0.045 245);
+  --ts-mid-0: oklch(0.78 0.05 195); --ts-mid-1: oklch(0.7 0.05 205); --ts-mid-2: oklch(0.6 0.05 220);
+  --ts-near-0: oklch(0.5 0.05 210); --ts-near-1: oklch(0.42 0.045 235);
+  --ts-pine: oklch(0.6 0.06 195); --ts-cloud: oklch(0.82 0.015 250);
+  --ts-back: oklch(0.57 0.05 212); --ts-tree: oklch(0.5 0.06 200);
+}
+/* strip under the backdrop on phones (behind the bottom nav), matching the nearest ground */
+.ts-pad { background: linear-gradient(to top, oklch(0.15 0.04 258) 4rem, transparent 4rem); }
+html:not(.dark) .ts-pad { background: linear-gradient(to top, oklch(0.42 0.045 235) 4rem, transparent 4rem); }
+@media (min-width: 48rem) { .ts-pad, html:not(.dark) .ts-pad { background: none; } }
+.ts[data-still] *, .ts[data-still] *::before { animation: none !important; transition: none !important; }
+.ts { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ts-svg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 26%);
+  mask-image: linear-gradient(to bottom, transparent 0, black 26%);
+}
+/* the world scrolls past the walkers; it stops while they camp */
+.ts-scroll-near { animation: ts-scroll 40s linear infinite; }
+.ts-scroll-mid { animation: ts-scroll 120s linear infinite; }
+.ts-scroll-back { animation: ts-scroll 70s linear infinite; }
+@keyframes ts-scroll { to { transform: translateX(-1440px); } }
+.ts[data-camp] :is(.ts-scroll-near, .ts-scroll-mid, .ts-scroll-back),
+.ts[data-halt] :is(.ts-scroll-near, .ts-scroll-mid, .ts-scroll-back) { animation-play-state: paused; }
+/* pivots: rotate/flip about the element's own (0,0), set by a wrapping translate */
+.ts-pivot { transform-box: view-box; transform-origin: 0 0; }
+
+/* walk cycle */
+.ts-leg, .ts-arm { transform-box: fill-box; transform-origin: 50% 0; }
+.ts-leg { animation: ts-leg var(--step, 0.9s) ease-in-out var(--off, 0s) infinite alternate; }
+.ts-leg-b { animation-delay: calc(var(--off, 0s) - var(--step, 0.9s)); }
+.ts-arm { animation: ts-arm var(--step, 0.9s) ease-in-out var(--off, 0s) infinite alternate; }
+.ts-bob { animation: ts-bob calc(var(--step, 0.9s) / 2) ease-in-out var(--off, 0s) infinite alternate; }
+@keyframes ts-leg { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes ts-arm { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes ts-bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
+
+/* rain: umbrellas pop open one by one */
+.ts-umb {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  transform: scale(0.15, 0.4); opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+  transition-delay: var(--acc-delay, 0s);
+}
+.ts[data-rain] .ts-umb { transform: none; opacity: 1; }
+.ts-arm-wrap { transition: opacity 0.3s; }
+.ts[data-rain] .ts-arm-wrap, .ts[data-sun] .ts-arm-wrap { opacity: 0; }
+
+/* snow: beanies, scarves, hunched shoulders; the child stops to catch a flake */
+.ts-beanie, .ts-scarf, .ts-cap, .ts-shade, .ts-catch { opacity: 0; transition: opacity 0.45s var(--acc-delay, 0s); }
+.ts[data-snow] .ts-beanie, .ts[data-snow] .ts-scarf { opacity: 1; }
+.ts-hunch { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.6s ease; }
+.ts[data-snow] .ts-hunch { transform: rotate(5deg) scaleY(0.96); }
+.ts-scarf-tail { transform-box: fill-box; transform-origin: 100% 0; animation: ts-flutter 0.45s ease-in-out infinite alternate; }
+@keyframes ts-flutter { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+.ts-child-move { transition: transform 1.3s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.ts[data-catch] .ts-child-move { transform: translateX(-70px); transition: transform 2s linear; }
+.ts[data-catch] .ts-child .ts-leg, .ts[data-catch] .ts-child .ts-bob { animation-play-state: paused; }
+.ts[data-catch] .ts-child .ts-arm-wrap { opacity: 0; }
+.ts[data-catch] .ts-catch { opacity: 1; transition-delay: 0s; }
+.ts-caught { animation: ts-twinkle 0.6s ease-in-out infinite alternate; }
+.ts:not([data-catch]) .ts-caught { display: none; }
+
+/* the kid at play: skipping, puddle jumps, a kite, chasing a butterfly */
+.ts[data-skip] .ts-child-jump { animation: ts-skip 0.5s ease-out infinite; }
+.ts[data-splash] .ts-child-jump { animation: ts-bighop 0.8s ease-out infinite; }
+@keyframes ts-skip { 0% { transform: translateY(0); } 45% { transform: translateY(-7px); } 90%, 100% { transform: translateY(0); } }
+@keyframes ts-bighop { 0% { transform: translateY(0); } 42% { transform: translateY(-17px); } 85%, 100% { transform: translateY(0); } }
+.ts-puddle { opacity: 0; transition: opacity 0.6s; }
+.ts[data-splash] .ts-puddle { opacity: 0.7; }
+.ts-sdrop, .ts-ripple { opacity: 0; }
+.ts-ripple { transform-box: fill-box; transform-origin: center; }
+.ts[data-splash] .ts-sdrop { animation: ts-sdrop 0.8s linear infinite; }
+.ts[data-splash] .ts-ripple { animation: ts-ripple 0.8s ease-out infinite; }
+@keyframes ts-sdrop {
+  0%, 84% { transform: translate(0, 0); opacity: 0; }
+  86% { opacity: 1; }
+  93% { transform: translate(calc(var(--dx) * 0.6px), -9px); }
+  100% { transform: translate(calc(var(--dx) * 1px), -1px); opacity: 0; }
+}
+@keyframes ts-ripple { 0%, 84% { transform: scale(0.4); opacity: 0; } 86% { opacity: 0.8; } 100% { transform: scale(1.8); opacity: 0; } }
+.ts[data-kite] .ts-catch, .ts[data-chase] .ts-catch { opacity: 1; transition-delay: 0s; }
+.ts[data-kite] .ts-child .ts-arm-wrap, .ts[data-chase] .ts-child .ts-arm-wrap { opacity: 0; }
+.ts-kite { opacity: 0; transition: opacity 0.7s; }
+.ts[data-kite] .ts-kite { opacity: 1; }
+.ts:not([data-windvis]) .ts-kite { display: none; }
+.ts-kite-sway { animation: ts-kite 1.7s ease-in-out infinite alternate; }
+@keyframes ts-kite { from { transform: rotate(-5deg); } to { transform: rotate(4deg); } }
+.ts-kite-tail { transform-box: fill-box; transform-origin: 50% 0; animation: ts-kite-tail 0.5s ease-in-out infinite alternate; }
+@keyframes ts-kite-tail { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+.ts[data-chase] .ts-child-move { transform: translateX(120px); transition: transform 3.2s ease-in-out; }
+.ts:not([data-chase]) .ts-butterfly { display: none; }
+.ts[data-chase] .ts-fly-path { animation: ts-fly 6.5s linear both; }
+@keyframes ts-fly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  6% { opacity: 1; }
+  20% { transform: translate(30px, -10px); }
+  40% { transform: translate(70px, 6px); }
+  60% { transform: translate(112px, -8px); }
+  78% { transform: translate(152px, 0); }
+  88% { transform: translate(176px, -40px); opacity: 1; }
+  100% { transform: translate(232px, -112px); opacity: 0; }
+}
+.ts-fly-flap { transform-box: fill-box; transform-origin: center; animation: ts-flutter-wing 0.14s ease-in-out infinite alternate; }
+@keyframes ts-flutter-wing { from { transform: scaleX(1); } to { transform: scaleX(0.2); } }
+
+/* dusk: a bear steps out. Everyone stops, the kid hides, two torches go on, then the walk resumes */
+.ts[data-halt] .ts-walkers :is(.ts-leg, .ts-arm, .ts-bob) { animation: none; }
+.ts[data-halt] .ts-child-move { transform: translateX(-34px); transition: transform 0.9s ease; }
+.ts-torch { opacity: 0; transition: opacity 0.3s var(--acc-delay, 0s); }
+.ts[data-torch] .ts-torch { opacity: 1; }
+.ts[data-torch] .ts-has-torch .ts-arm-wrap { opacity: 0; }
+.ts-beam { opacity: 0; transition: opacity 0.3s var(--acc-delay, 0s); }
+.ts[data-torch] .ts-beam { opacity: 1; animation: ts-sweep 1.8s ease-in-out infinite alternate; }
+@keyframes ts-sweep { from { transform: rotate(-3deg); } to { transform: rotate(2.5deg); } }
+.ts:not([data-torch]) .ts-beams { display: none; }
+
+/* sun: caps on, a hand shading the eyes */
+.ts[data-sun] .ts-cap, .ts[data-sun] .ts-shade { opacity: 1; }
+.ts-rays { transform-box: fill-box; transform-origin: center; animation: ts-spin 60s linear infinite; }
+@keyframes ts-spin { to { transform: rotate(360deg); } }
+
+/* camp: walkers fade into a tent and a bonfire, then set off again */
+.ts-walkers { transition: opacity 1.2s ease; }
+.ts[data-camp] .ts-walkers { opacity: 0; }
+.ts-camp { opacity: 0; transition: opacity 1.4s ease; }
+.ts[data-camp] .ts-camp { opacity: 1; }
+.ts:not([data-camp]) .ts-camp * { animation-play-state: paused; }
+.ts-tent {
+  transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0.3, 0);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+}
+.ts[data-camp] .ts-tent { transform: none; }
+.ts-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ts-flicker 0.32s ease-in-out infinite alternate; }
+.ts-flame-b { animation-duration: 0.24s; animation-delay: -0.1s; }
+@keyframes ts-flicker { from { transform: scale(1, 1); } to { transform: scale(0.86, 1.14); } }
+.ts-spark { animation: ts-spark 2.2s ease-out infinite; }
+@keyframes ts-spark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(5px, -46px); opacity: 0; } }
+.ts-glow { animation: ts-glow 1.6s ease-in-out infinite alternate; }
+@keyframes ts-glow { from { opacity: 0.55; } to { opacity: 0.95; } }
+
+/* weather particles; layers are removed entirely when not in use */
+.ts:not([data-rainvis]) .ts-rain-layer, .ts:not([data-snowvis]) .ts-snow-layer { display: none; }
+.ts-drop { animation: ts-rain 0.8s linear infinite; }
+@keyframes ts-rain { from { transform: translate(0, -60px); } to { transform: translate(-36px, 380px); } }
+.ts-flake { animation: ts-flake 9s linear infinite; }
+@keyframes ts-flake {
+  0% { transform: translate(0, -20px); }
+  50% { transform: translate(18px, 170px); }
+  100% { transform: translate(-6px, 380px); }
+}
+.ts-gust { animation: ts-gust 6s ease-out infinite; }
+@keyframes ts-gust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(90px, -14px); opacity: 0; }
+}
+.ts-star { animation: ts-twinkle 3s ease-in-out infinite alternate; }
+@keyframes ts-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+.ts-cloud { animation: ts-drift 50s linear infinite alternate; }
+@keyframes ts-drift { to { transform: translateX(-120px); } }
+/* new weather: lightning, rainbow (opacity only), wind, mist */
+.ts-bolt, .ts-flash { opacity: 0; }
+.ts[data-bolta] .ts-bolt-a, .ts[data-boltb] .ts-bolt-b { opacity: 1; }
+.ts[data-bolta] .ts-flash, .ts[data-boltb] .ts-flash { opacity: 0.22; }
+.ts:not([data-windvis]) .ts-wind-layer, .ts:not([data-fogvis]) .ts-fog-layer { display: none; }
+.ts-sway { transform-box: fill-box; transform-origin: 50% 100%; }
+.ts[data-wind] .ts-sway { animation: ts-sway 1.3s ease-in-out infinite alternate; }
+@keyframes ts-sway { from { transform: rotate(-5deg); } to { transform: rotate(3deg); } }
+.ts[data-wind] .ts-hunch { transform: rotate(4deg); }
+.ts-leaf { transform-box: fill-box; transform-origin: center; animation: ts-leaf 3s linear infinite; }
+@keyframes ts-leaf { to { transform: translate(-1560px, var(--dy, 40px)) rotate(1080deg); } }
+.ts-streak { opacity: 0; animation: ts-streak 1.8s linear infinite; }
+@keyframes ts-streak { 0% { transform: translateX(0); opacity: 0; } 20% { opacity: 0.55; } 100% { transform: translateX(-1100px); opacity: 0; } }
+.ts-fog { animation: ts-fog 16s ease-in-out infinite alternate; }
+.ts-fog-b { animation-duration: 21s; animation-direction: alternate-reverse; }
+@keyframes ts-fog { from { transform: translateX(-90px); } to { transform: translateX(110px); } }
+
+/* wildlife: each group only exists while its moment is on, and replays from the start */
+.ts:not([data-deer]) .ts-deer-layer, .ts:not([data-goats]) .ts-goat-layer, .ts:not([data-yak]) .ts-yak-layer,
+.ts:not([data-bear]) .ts-bear-layer, .ts:not([data-panda]) .ts-panda-layer,
+.ts:not([data-birds]) .ts-birds-layer, .ts:not([data-eagle]) .ts-eagle-layer { display: none; }
+.ts[data-deer] .ts-deer .ts-move { animation: ts-deer-move var(--beat) linear var(--d, 0s) both; }
+.ts[data-goats] .ts-goat .ts-move { animation: ts-goat-move var(--beat) linear var(--d, 0s) both; }
+.ts[data-yak] .ts-yak .ts-move { animation: ts-yak-move var(--beat) linear var(--d, 0s) both; }
+.ts[data-deer] .ts-head, .ts[data-goats] .ts-head { animation: ts-graze var(--beat) ease-in-out var(--d, 0s) both; }
+.ts[data-deer] .ts-bound, .ts[data-goats] .ts-bound { animation: ts-bound var(--beat) linear var(--d, 0s) both; }
+.ts[data-deer] .ts-flip { animation: ts-turn var(--beat) linear var(--d, 0s) both; }
+.ts-tailflash { opacity: 0; }
+.ts[data-deer] .ts-tailflash { animation: ts-tailflash var(--beat) linear var(--d, 0s) both; }
+@keyframes ts-deer-move {
+  0% { transform: translateX(50px); opacity: 0; }
+  7% { opacity: 1; }
+  52% { transform: translateX(-25px); }
+  62% { transform: translateX(-28px); }
+  90% { opacity: 1; }
+  100% { transform: translateX(330px); opacity: 0; }
+}
+@keyframes ts-goat-move {
+  0% { transform: translateX(20px); opacity: 0; }
+  8% { opacity: 1; }
+  55% { transform: translateX(-40px); }
+  62% { transform: translateX(-42px); }
+  90% { opacity: 1; }
+  100% { transform: translateX(-300px); opacity: 0; }
+}
+@keyframes ts-yak-move {
+  0% { transform: translateX(60px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(-170px); opacity: 0; }
+}
+@keyframes ts-graze {
+  0% { transform: rotate(-115deg); }
+  18% { transform: rotate(-104deg); }
+  24% { transform: rotate(-115deg); }
+  36% { transform: rotate(-106deg); }
+  44% { transform: rotate(-115deg); }
+  50%, 100% { transform: rotate(0deg); }
+}
+@keyframes ts-bound {
+  0%, 63% { transform: translateY(0); }
+  67%, 75%, 83%, 91% { transform: translateY(-9px); }
+  71%, 79%, 87%, 95%, 100% { transform: translateY(0); }
+}
+@keyframes ts-turn { 0%, 60% { transform: scaleX(1); } 64%, 100% { transform: scaleX(-1); } }
+@keyframes ts-tailflash { 0%, 58% { opacity: 0; } 62%, 100% { opacity: 1; } }
+.ts-yak-head { animation: ts-nod 2.2s ease-in-out infinite alternate; }
+@keyframes ts-nod { from { transform: rotate(0deg); } to { transform: rotate(-16deg); } }
+.ts-trot { animation: ts-trot 0.3s ease-in-out infinite alternate; }
+@keyframes ts-trot { to { transform: translateY(-0.8px); } }
+
+.ts[data-bear] .ts-bear-move { animation: ts-bear-move 10s linear both; }
+.ts[data-bear] .ts-bear-rear { animation: ts-bear-rear 10s ease-in-out both; }
+.ts[data-bear] .ts-bear-flip { animation: ts-bear-flip 10s linear both; }
+.ts-bleg { transform-box: fill-box; transform-origin: 50% 0; }
+.ts[data-bearwalk] .ts-bleg { animation: ts-bleg 0.45s ease-in-out infinite alternate; }
+.ts[data-bearwalk] .ts-bleg-b { animation-delay: -0.45s; }
+@keyframes ts-bleg { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+.ts[data-torch] .ts-bear-eye { animation: ts-twinkle 0.4s ease-in-out infinite alternate; }
+@keyframes ts-bear-move {
+  0% { transform: translateX(130px); opacity: 0; }
+  6% { opacity: 1; }
+  30%, 66% { transform: translateX(0); }
+  92% { opacity: 1; }
+  100% { transform: translateX(165px); opacity: 0; }
+}
+@keyframes ts-bear-rear { 0%, 40% { transform: rotate(0deg); } 47%, 56% { transform: rotate(48deg); } 62%, 100% { transform: rotate(0deg); } }
+@keyframes ts-bear-flip { 0%, 62% { transform: scaleX(1); } 66%, 100% { transform: scaleX(-1); } }
+
+.ts[data-panda] .ts-panda-move { animation: ts-panda-move 8s linear both; }
+.ts[data-panda] .ts-panda-flip { animation: ts-turn 8s linear both; }
+.ts-panda-tail { animation: ts-swish 0.8s ease-in-out infinite alternate; }
+@keyframes ts-swish { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+@keyframes ts-panda-move {
+  0% { transform: translateX(70px); opacity: 0; }
+  8% { opacity: 1; }
+  35%, 60% { transform: translateX(0); }
+  92% { opacity: 1; }
+  100% { transform: translateX(120px); opacity: 0; }
+}
+
+.ts[data-birds] .ts-flock { animation: ts-flock 9.5s linear both; }
+@keyframes ts-flock { from { transform: translate(-120px, 10px); } to { transform: translate(1560px, -40px); } }
+.ts-bird { transform-box: fill-box; transform-origin: 50% 100%; animation: ts-flap 0.42s ease-in-out infinite alternate; }
+@keyframes ts-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.4); } }
+.ts-eagle-orbit { animation: ts-spin 14s linear infinite; }
+.ts-eagle-counter { animation: ts-spin 14s linear infinite reverse; }
+
+.ts[data-paused] * { animation-play-state: paused !important; }
+@media (max-width: 640px) { .ts-dense { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ts *, .ts *::before { animation: none !important; transition: none !important; }
+  .ts-rain-layer, .ts-snow-layer, .ts-gusts { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: itinerary saves as a clean PDF. Elements marked .no-print are hidden. */
+@page { size: A4; margin: 12mm; }
+@media print {
+  #main { padding: 0 !important; }
+  .trip-paper, .trip-paper * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print, .app-aurora { display: none !important; }
+  html, body { background: white !important; color: black !important; }
+  .bg-card, .bg-popover, .glass-panel { backdrop-filter: none !important; background: white !important; }
+  /* Keep coloured badges (white text on gradients) readable on paper */
+  [class*="bg-gradient-to"], .surface-navy { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stagger > *, .animate-fade-up, .animate-pop-in { animation: none !important; opacity: 1 !important; }
+  .print-break { break-before: page; }
+  .print-avoid-break { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

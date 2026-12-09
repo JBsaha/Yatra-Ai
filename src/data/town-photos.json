@@ -1,0 +1,42 @@
+{
+  "Darjeeling": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Darjeeling_Kangchenjunga.jpg/1280px-Darjeeling_Kangchenjunga.jpg",
+    "width": 1280,
+    "height": 1707,
+    "credit": "Kailas98",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Darjeeling_Kangchenjunga.jpg"
+  },
+  "Kalimpong": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/View_of_Kalimpong%2C_India.jpg/1280px-View_of_Kalimpong%2C_India.jpg",
+    "width": 1280,
+    "height": 853,
+    "credit": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Kalimpong,_India.jpg"
+  },
+  "Kurseong": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Kurseong_panorama_by_Mayukh_Ghose.jpg/1280px-Kurseong_panorama_by_Mayukh_Ghose.jpg",
+    "width": 1280,
+    "height": 870,
+    "credit": "Mayukh Ghose",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kurseong_panorama_by_Mayukh_Ghose.jpg"
+  },
+  "Mirik": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Mirik_Sumendu_Lake.jpg/1280px-Mirik_Sumendu_Lake.jpg",
+    "width": 1280,
+    "height": 853,
+    "credit": "Benoy",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mirik_Sumendu_Lake.jpg"
+  },
+  "Siliguri": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Siliguri_view_3.jpg/1280px-Siliguri_view_3.jpg",
+    "width": 1280,
+    "height": 722,
+    "credit": "Sourik8",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Siliguri_view_3.jpg"
+  }
+}
